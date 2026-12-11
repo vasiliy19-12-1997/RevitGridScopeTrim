@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Assembly>RevitGridScopeTrim.dll</Assembly>
+    <AddInId>9DA5459F-8DB5-4275-A07A-A4B1E6B1FED4</AddInId>
+    <FullClassName>RevitGridScopeTrim.TrimGridsCommand</FullClassName>
+    <Text>Выровнять оси по области видимости</Text>
+    <Description>Выравнивает концы выбранных осей по области видимости на текущем плане и закрепляет оси.</Description>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+</RevitAddIns>

@@ -1,0 +1,38 @@
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <ProjectGuid>{F7D9D41D-703B-444F-A63D-23FE7377A62C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AssemblyName>RevitGridScopeTrim</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <Optimize>true</Optimize>
+    <OutputPath>dist\</OutputPath>
+    <RevitApiDir Condition="'$(RevitApiDir)' == ''">D:\Programs\Revit 2022</RevitApiDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiDir)\RevitAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiDir)\RevitAPIUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Compile Include="src\TrimGridsCommand.cs" />
+    <Compile Include="src\GridTrimmer.cs" />
+    <Compile Include="src\ScopeFootprint.cs" />
+    <Compile Include="src\ChoiceDialog.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="GenerateAddinManifest" AfterTargets="Build">
+    <Copy SourceFiles="RevitGridScopeTrim.addin" DestinationFolder="$(TargetDir)" />
+    <XmlPoke XmlInputPath="$(TargetDir)RevitGridScopeTrim.addin" Query="/RevitAddIns/AddIn/Assembly" Value="$(TargetPath)" />
+  </Target>
+</Project>
